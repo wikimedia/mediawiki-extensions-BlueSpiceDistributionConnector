@@ -2,6 +2,7 @@
 @bs-create-input-control-gradient: linear-gradient( 180deg, rgba( 255, 255, 255, 0.14 ) 0%, rgba( 0, 0, 0, 0.08 ) 100% );
 @bs-create-input-control-wash-dark: linear-gradient( rgba( 0, 0, 0, 0.18 ), rgba( 0, 0, 0, 0.18 ) );
 @bs-create-input-width: 30rem;
+@bs-create-input-control-height: 32px;
 
 .mw-inputbox-centered {
 	&.mw-inputbox-centered {
@@ -36,6 +37,13 @@
 
 			.oo-ui-textInputWidget {
 				max-width: none;
+
+				input.oo-ui-inputWidget-input {
+					height: @bs-create-input-control-height;
+					padding-top: 4px;
+					padding-bottom: 4px;
+					line-height: 1.375;
+				}
 			}
 		}
 
