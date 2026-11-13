@@ -451,6 +451,9 @@
 				"bs-distributionconnector-videodropletinspector-alignment-right",
 				"bs-distributionconnector-videodropletinspector-container-label",
 				"bs-distributionconnector-videodropletinspector-container-help"
+			],
+			"dependencies": [
+				"mediawiki.jqueryMsg"
 			]
 		},
 		"ext.bluespice.distribution.droplet.map": {
@@ -465,6 +468,9 @@
 				"droplets-map-center-map-label-help",
 				"droplets-map-center-label",
 				"droplets-map-center-label-help"
+			],
+			"dependencies": [
+				"mediawiki.jqueryMsg"
 			]
 		},
 		"ext.bluespice.distribution.buttonlink.styles": {
