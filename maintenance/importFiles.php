@@ -151,7 +151,14 @@ class ImportFiles extends Maintenance {
 
 		$this->output( "Importing latest revision for file: $fileTitle\n" );
 		if ( !$this->dryRun ) {
-			$this->uploadLatestRevision( $file, $latestFileRevision );
+			$uploaded = $this->uploadLatestRevision( $file, $latestFileRevision );
+			if ( $uploaded ) {
+				// Lets extensions (e.g. PageConstraints) import their data from the <file> element
+				MediaWikiServices::getInstance()->getHookContainer()->run(
+					'BSDistributionConnectorAfterImportFile',
+					[ $fileElement, $file->getTitle(), $this ]
+				);
+			}
 		} else {
 			$this->output( "Dry run enabled, not actually uploading file.\n" );
 		}
@@ -177,9 +184,9 @@ class ImportFiles extends Maintenance {
 	/**
 	 * @param LocalFile $file
 	 * @param array $revision
-	 * @return void
+	 * @return bool Whether the upload succeeded
 	 */
-	private function uploadLatestRevision( LocalFile $file, $revision ) {
+	private function uploadLatestRevision( LocalFile $file, $revision ): bool {
 		$user = $this->userFactory->newFromName( $revision['contributor'], UserRigorOptions::RIGOR_NONE );
 		$status = $file->upload(
 			$revision['data'],
@@ -200,6 +207,7 @@ class ImportFiles extends Maintenance {
 				$this->output( "  * {$msg->plain()}\n" );
 			}
 		}
+		return $status->isOK();
 	}
 
 	/**

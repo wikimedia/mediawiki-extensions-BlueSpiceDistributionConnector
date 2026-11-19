@@ -102,6 +102,11 @@ class ExportFiles extends Maintenance {
 		$storagePath = $this->basePath . '/export/' . $fileName . '/';
 		wfMkdirParents( $storagePath );
 
+		MediaWikiServices::getInstance()->getHookContainer()->run(
+			'BSDistributionConnectorExportFile',
+			[ $fileElement, $file ]
+		);
+
 		$historicalRevisions = $file->getHistory();
 
 		$allRevisions = array_merge( $historicalRevisions, [ $file ] );
@@ -122,7 +127,7 @@ class ExportFiles extends Maintenance {
 			$targetFileName = "$idx.$fileExtension";
 			$exportPathName = "./export/$fileName/$targetFileName";
 			copy( $localReference, $this->basePath . $exportPathName );
-			$localReferenceEl = $dom->createElement( 'localReference', $exportPathName );
+			$localReferenceEl = $dom->createElement( 'data', $exportPathName );
 
 			$revisionEl->appendChild( $timestampEl );
 			$revisionEl->appendChild( $contributorEl );
