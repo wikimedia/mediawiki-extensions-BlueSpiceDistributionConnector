@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"Srf123",
 			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
 		]
 	},
@@ -11,5 +12,6 @@
 	"bs-distributionconnector-workflows-form-placeholder-comment": "ಟಿಪ್ಪಣಿ",
 	"bs-distributionconnector-workflows-form-label-editor": "ಸಂಪಾದಕ",
 	"bs-sandbox": "ಪ್ರಯೋಗಪುಟ",
-	"bs-support": "ಬೆಂಬಲ"
+	"bs-support": "ಬೆಂಬಲ",
+	"bs-distributionconnector-checkpermissions-label-title": "ಶೀರ್ಷಿಕೆ"
 }
