@@ -184,34 +184,24 @@ class PageHits implements ISnapshotProvider {
 	 */
 	public function getSecondaryData( Snapshot $snapshot ): array {
 		$db = $this->loadBalancer->getConnection( DB_REPLICA );
-		$res = $db->select(
-			[
-				'p' => 'page',
-				'h' => 'hit_counter',
-				'cl' => 'categorylinks'
-			],
-			[
+		$res = $db->newSelectQueryBuilder()
+			->select( [
 				'p.page_id',
 				'p.page_title',
 				'p.page_namespace',
 				'h.page_counter',
-				'GROUP_CONCAT( cl.cl_to ) as cats'
-			],
-			[],
-			__METHOD__,
-			[
-				'GROUP BY' => 'p.page_id'
-			], [
-				'p' => [
-					'INNER JOIN',
-					[ 'p.page_id=h.page_id' ]
-				],
-				'cl' => [
-					'LEFT OUTER JOIN',
-					[ 'p.page_id=cl.cl_from' ]
-				]
-			]
-		);
+				'cats' => 'GROUP_CONCAT( lt.lt_title )'
+			] )
+			->from( 'page', 'p' )
+			->join( 'hit_counter', 'h', 'p.page_id=h.page_id' )
+			->leftJoin( 'categorylinks', 'cl', 'p.page_id=cl.cl_from' )
+			->leftJoin( 'linktarget', 'lt', [
+				'cl.cl_target_id=lt.lt_id',
+				'lt.lt_namespace' => NS_CATEGORY
+			] )
+			->groupBy( 'p.page_id' )
+			->caller( __METHOD__ )
+			->fetchResultSet();
 
 		$data = [];
 		foreach ( $res as $row ) {
