@@ -30,6 +30,7 @@
 	"bs-distributionconnector-checkpermissions-label-title": "Titel",
 	"bs-distributionconnector-checkpermissions-error-invalid-user": "De Benotzernumm, deen ugi gouf, ass ongülteg",
 	"bs-distributionconnector-notification-logged-in": "Dir sidd elo ageloggt",
+	"droplets-circled-number-label": "Zuel",
 	"droplets-buttonlink-format-label": "Hannergrondfaarf",
 	"droplets-buttonlink-format-blue": "blo",
 	"droplets-buttonlink-format-neutral": "wäiss",
@@ -65,5 +66,6 @@
 	"bs-distributionconnector-ve-categorytreeinspector-mode-parents-label": "Iwwerkategorien",
 	"bs-distributionconnector-ve-categorytreeinspector-prefix-auto-label": "Automatesch verstoppen",
 	"bs-distributionconnector-ve-categorytreeinspector-prefix-categories-label": "Nëmme Kategorieprefixe verstoppen",
+	"bs-distributionconnector-ve-categorytreeinspector-showcount-label": "Zuel vun den affichéierten Anträg",
 	"bs-distributionconnector-ve-categorytreeinspector-namespaces-label": "Nummraim sichen"
 }
